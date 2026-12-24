@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - المدير</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; color: #fff; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background: #1e1e1e; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 5px solid #00ff00; }
+        .btn { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-left: 5px; }
+        .btn-approve { background: #00ff00; color: #000; }
+        .btn-reject { background: #ff4444; color: #fff; }
+        h2 { color: #00ff00; border-bottom: 1px solid #333; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🛡️ لوحة تحكم المدير (الطلبات)</h2>
+    <p>الطلبات الواردة من القناة: @vip_ee1</p>
+    <div id="ordersList">
+        <!-- الطلبات ستظهر هنا -->
+    </div>
+</div>
+
+<script>
+    // محاكاة لبيانات الطلبات (في الواقع يجب جلبها من قاعدة بيانات أو قناة تيلجرام عبر API)
+    // بما أن الموقع يرسل للقناة مباشرة، فلوحة التحكم هنا هي واجهة للمدير لاتخاذ القرار
+    // ولتحديث الحالة في الموقع، نحتاج لتخزين (LocalStorage) كمثال بسيط
+    
+    const orders = [
+        { id: 1001, user: "user@gmail.com", item: "360 شدات", status: "pending" },
+        { id: 1002, user: "fb_user", item: "رويال باس", status: "pending" }
+    ];
+
+    function renderOrders() {
+        const list = document.getElementById('ordersList');
+        list.innerHTML = "";
+        
+        orders.forEach(order => {
+            if(order.status === 'pending') {
+                list.innerHTML += `
+                    <div class="card">
+                        <div><strong>الطلب #${order.id}</strong></div>
+                        <div>المستخدم: ${order.user}</div>
+                        <div>المنتج: ${order.item}</div>
+                        <div style="margin-top:10px;">
+                            <button class="btn btn-approve" onclick="processOrder(${order.id}, 'done')">✅ تنفيذ</button>
+                            <button class="btn btn-reject" onclick="processOrder(${order.id}, 'rejected')">❌ رفض</button>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    }
+
+    function processOrder(id, status) {
+        const order = orders.find(o => o.id === id);
+        if (order) {
+            order.status = status;
+            alert(`تم ${status === 'done' ? 'تنفيذ' : 'رفض'} الطلب رقم ${id}`);
+            
+            // هنا إرسال الرد للمستخدم عبر تيلجرام إذا لزم الأمر
+            // أو تحديث قاعدة البيانات
+            renderOrders();
+        }
+    }
+
+    // تحميل الطلبات المحفوظة في LocalStorage عند فتح الصفحة
+    const storedOrders = JSON.parse(localStorage.getItem('pubg_orders')) || orders;
+    // نستخدم البيانات المخزنة أو المصفوفة الافتراضية
+    // ملاحظة: في نظام حقيقي، يجب ربط هذا بـ Webhook من تيلجرام لجلب الطلبات الجديدة
+    renderOrders();
+</script>
+</body>
+</html>
