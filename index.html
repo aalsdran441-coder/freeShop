@@ -34,10 +34,9 @@
             border-left: 1px solid #333;
             border-right: 1px solid #333;
             position: relative;
-            padding-bottom: 80px; /* مساحة للنافبار */
+            padding-bottom: 80px;
         }
 
-        /* الهيدر */
         header {
             background: linear-gradient(180deg, #1a0b2e 0%, transparent 100%);
             padding: 30px 20px;
@@ -53,18 +52,16 @@
         h1 span { color: var(--neon-purple); text-shadow: 0 0 10px var(--neon-purple); }
         .subtitle { color: var(--neon-green); font-size: 0.9rem; text-shadow: 0 0 5px var(--neon-green); }
 
-        /* الشاشات */
-        .screen { padding: 25px; display: none; animation: fadeIn 0.5s ease-in-out; }
+        .screen { padding: 25px; display: none; animation: fadeIn 0.4s ease-in-out; }
         .screen.active { display: block; }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* أزرار الدخول */
         .login-btn {
-            width: 100%; padding: 18px; margin: 15px 0; border: none; border-radius: 12px;
+            width: 100%; padding: 18px; margin: 12px 0; border: none; border-radius: 12px;
             font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;
             color: white; display: flex; align-items: center; justify-content: center; gap: 10px;
         }
@@ -73,20 +70,38 @@
         .btn-fb { background: linear-gradient(45deg, #1877f2, #0d4b9c); box-shadow: 0 0 15px rgba(24, 119, 242, 0.4); }
         .btn-fb:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(24, 119, 242, 0.6); }
 
-        /* الحقول */
-        .input-group { margin-bottom: 20px; text-align: right; }
+        .login-form-box {
+            margin-top: 20px;
+            background: #14141b;
+            border: 1px solid var(--neon-purple);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(176, 38, 255, 0.25);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .login-provider-badge {
+            color: var(--neon-blue);
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .input-group { margin-bottom: 15px; text-align: right; }
         .input-group label { display: block; margin-bottom: 8px; color: var(--neon-purple); font-size: 0.9rem; }
         .input-field {
-            width: 100%; padding: 15px; background: #1a1a20; border: 1px solid #444;
+            width: 100%; padding: 14px; background: #1a1a20; border: 1px solid #444;
             border-radius: 8px; color: #fff; font-size: 1rem; transition: 0.3s;
         }
         .input-field:focus { border-color: var(--neon-purple); box-shadow: 0 0 10px rgba(176, 38, 255, 0.4); }
-        .action-btn { width: 100%; padding: 15px; background: var(--neon-purple); border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        .action-btn {
+            width: 100%; padding: 15px; background: var(--neon-purple); border: none;
+            color: white; font-weight: bold; font-size: 1rem; border-radius: 8px; cursor: pointer; margin-top: 10px;
+        }
         .action-btn:hover { background: #d66fff; box-shadow: 0 0 15px var(--neon-purple); }
 
-        /* المتجر */
         .category-title { color: var(--neon-blue); border-bottom: 1px solid #333; padding-bottom: 5px; margin: 25px 0 15px 0; font-size: 1.2rem; }
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 15px; }
         .product-card {
             background: #15151a; border: 1px solid #333; border-radius: 10px; padding: 15px;
             text-align: center; transition: 0.3s; position: relative; overflow: hidden;
@@ -95,26 +110,23 @@
         .product-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
         .product-name { font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: #fff; }
         .product-price { color: var(--neon-green); font-size: 0.85rem; margin-bottom: 10px; }
-        
+
         .buy-btn {
             background: transparent; border: 1px solid var(--neon-purple); color: var(--neon-purple);
             padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; width: 100%; transition: 0.3s;
         }
         .buy-btn:hover { background: var(--neon-purple); color: #fff; box-shadow: 0 0 10px var(--neon-purple); }
 
-        /* الطلبات */
         .order-item {
             background: #1a1a20; border-right: 4px solid var(--neon-green); padding: 15px;
             margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;
         }
         .order-info { flex: 1; margin-left: 10px; }
         .order-desc { font-size: 0.9rem; color: #fff; }
-        .order-user { font-size: 0.8rem; color: var(--text-dim); }
+        .order-user { font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; }
         .status-badge { font-size: 0.75rem; padding: 5px 10px; border-radius: 10px; font-weight: bold; }
         .status-pending { background: #333; color: #ffcc00; border: 1px solid #ffcc00; }
-        .status-done { background: #003300; color: #00ff41; border: 1px solid #00ff41; }
 
-        /* الناف بار */
         .nav-bar {
             position: fixed; bottom: 0; left: 0; right: 0; background: #0f0f13; border-top: 1px solid #333;
             display: flex; justify-content: space-around; padding: 15px 0; z-index: 100; max-width: 600px; margin: 0 auto;
@@ -125,6 +137,317 @@
         }
         .nav-item.active { color: var(--neon-purple); }
         .nav-icon { font-size: 1.2rem; }
-        
+
         .hidden { display: none !important; }
-        .user-welcome { text-align: center; margin-bottom: 20px; color: var(--neon-blue);
+        .user-welcome { text-align: center; margin-bottom: 20px; color: var(--neon-blue); font-size: 1.05rem; }
+        .error-text { color: #ff5c5c; font-size: 0.82rem; margin-top: 6px; min-height: 18px; }
+
+        /* نافذة تأكيد الشراء */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+            z-index: 200; padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            width: 100%; max-width: 400px; background: #121218;
+            border: 1px solid var(--neon-purple); border-radius: 12px;
+            padding: 22px; box-shadow: 0 0 25px rgba(176, 38, 255, 0.35); text-align: right;
+        }
+        .modal-title { color: #fff; font-size: 1.15rem; margin-bottom: 8px; }
+        .modal-summary { color: var(--neon-green); font-size: 0.9rem; margin-bottom: 16px; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+        .btn-cancel {
+            flex: 1; padding: 12px; background: transparent; border: 1px solid #555;
+            color: #ccc; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+        .btn-cancel:hover { border-color: #999; color: #fff; }
+        .btn-confirm {
+            flex: 1; padding: 12px; background: var(--neon-purple); border: none;
+            color: #fff; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+        .btn-confirm:hover { background: #d66fff; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Medi<span>Spy</span></h1>
+            <p class="subtitle">متجر الشحن الخرافي</p>
+        </header>
+
+        <!-- شاشة تسجيل الدخول -->
+        <section id="login-screen" class="screen active">
+            <div class="user-welcome">مرحباً بك! اختر طريقة الدخول</div>
+
+            <button class="login-btn btn-gmail" onclick="selectProvider('Gmail')">دخول عبر Gmail</button>
+            <button class="login-btn btn-fb" onclick="selectProvider('Facebook')">دخول عبر Facebook</button>
+
+            <!-- تظهر فقط بعد الضغط على جيميل أو فيسبوك -->
+            <div id="login-form-box" class="login-form-box hidden">
+                <div id="login-provider-badge" class="login-provider-badge"></div>
+
+                <div class="input-group">
+                    <label for="login-email">البريد الإلكتروني</label>
+                    <input id="login-email" class="input-field" type="email" placeholder="example@gmail.com">
+                </div>
+
+                <div class="input-group">
+                    <label for="login-password">كلمة السر</label>
+                    <input id="login-password" class="input-field" type="password" placeholder="أدخل كلمة السر">
+                </div>
+
+                <div id="login-error" class="error-text"></div>
+
+                <button class="action-btn" onclick="continueToShop()">متابعة</button>
+            </div>
+        </section>
+
+        <!-- شاشة المتجر -->
+        <section id="shop-screen" class="screen">
+            <div id="shop-user-info" class="user-welcome" style="font-size: 0.9rem; margin-bottom: 10px;"></div>
+
+            <!-- قسم الشدات -->
+            <h2 class="category-title">💎 الشدات (UC)</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="product-icon">💎</span>
+                    <div class="product-name">60 شدة</div>
+                    <div class="product-price">$1.00</div>
+                    <button class="buy-btn" onclick="openConfirmModal('60 شدة', '$1.00')">شراء</button>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">💠</span>
+                    <div class="product-name">325 شدة</div>
+                    <div class="product-price">$4.99</div>
+                    <button class="buy-btn" onclick="openConfirmModal('325 شدة', '$4.99')">شراء</button>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">👑</span>
+                    <div class="product-name">660 شدة</div>
+                    <div class="product-price">$9.99</div>
+                    <button class="buy-btn" onclick="openConfirmModal('660 شدة', '$9.99')">شراء</button>
+                </div>
+            </div>
+
+            <!-- قسم الأسلحة -->
+            <h2 class="category-title">🔫 الأسلحة المطوّرة</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="product-icon">🔫</span>
+                    <div class="product-name">M416 الثلجي</div>
+                    <div class="product-price">$19.99</div>
+                    <button class="buy-btn" onclick="openConfirmModal('M416 الثلجي', '$19.99')">شراء</button>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">⚡</span>
+                    <div class="product-name">AKM الجوكر</div>
+                    <div class="product-price">$14.99</div>
+                    <button class="buy-btn" onclick="openConfirmModal('AKM الجوكر', '$14.99')">شراء</button>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">🎯</span>
+                    <div class="product-name">AWM التنين</div>
+                    <div class="product-price">$17.50</div>
+                    <button class="buy-btn" onclick="openConfirmModal('AWM التنين', '$17.50')">شراء</button>
+                </div>
+            </div>
+
+            <!-- قسم اللبسات -->
+            <h2 class="category-title">🧥 اللبسات النادرة</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="product-icon">🧛</span>
+                    <div class="product-name">بدلة الجوكر</div>
+                    <div class="product-price">$12.00</div>
+                    <button class="buy-btn" onclick="openConfirmModal('بدلة الجوكر', '$12.00')">شراء</button>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">🥷</span>
+                    <div class="product-name">لبسة النينجا</div>
+                    <div class="product-price">$8.99</div>
+                    <button class="buy-btn" onclick="openConfirmModal('لبسة النينجا', '$8.99')">شراء</button>
+                </div>
+                <div class="product-card">
+                    <span class="product-icon">👑</span>
+                    <div class="product-name">بدلة الفرعون</div>
+                    <div class="product-price">$24.99</div>
+                    <button class="buy-btn" onclick="openConfirmModal('بدلة الفرعون', '$24.99')">شراء</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة الطلبات -->
+        <section id="orders-screen" class="screen">
+            <h2 class="category-title">طلباتي</h2>
+            <div id="orders-list"></div>
+        </section>
+
+        <nav class="nav-bar">
+            <div class="nav-item active" data-target="login-screen" onclick="showScreen('login-screen', this)">
+                <span class="nav-icon">🔐</span>
+                <span>الدخول</span>
+            </div>
+            <div class="nav-item" data-target="shop-screen" onclick="showScreen('shop-screen', this)">
+                <span class="nav-icon">🛒</span>
+                <span>المتجر</span>
+            </div>
+            <div class="nav-item" data-target="orders-screen" onclick="showScreen('orders-screen', this)">
+                <span class="nav-icon">📦</span>
+                <span>الطلبات</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- نافذة تأكيد الطلب -->
+    <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <h3 id="modal-title" class="modal-title">تأكيد طلب الشحن</h3>
+            <p id="modal-summary" class="modal-summary"></p>
+            <div class="input-group" style="margin-bottom: 0;">
+                <label for="modal-player-id">ID اللاعب (أرقام فقط)</label>
+                <input id="modal-player-id" class="input-field" type="text" placeholder="مثال: 5123456789">
+                <div id="modal-error" class="error-text"></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeConfirmModal()">إلغاء</button>
+                <button type="button" class="btn-confirm" onclick="confirmOrder()">تأكيد الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedProvider = '';
+        let currentUser = 'زائر';
+        let savedPlayerId = '';
+        let pendingOrder = null;
+
+        const PLAYER_ID_MIN = 6;
+        const PLAYER_ID_MAX = 15;
+        const PLAYER_ID_REGEX = new RegExp(`^\\d{${PLAYER_ID_MIN},${PLAYER_ID_MAX}}$`);
+
+        function showScreen(id, navEl) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const activeNav = navEl || document.querySelector(`.nav-item[data-target="${id}"]`);
+            if (activeNav) activeNav.classList.add('active');
+        }
+
+        // إظهار خانتَي الإيميل وكلمة السر عند الضغط على Gmail أو Facebook
+        function selectProvider(provider) {
+            selectedProvider = provider;
+            const formBox = document.getElementById('login-form-box');
+            const badge = document.getElementById('login-provider-badge');
+            const emailInput = document.getElementById('login-email');
+            const errorEl = document.getElementById('login-error');
+
+            badge.textContent = `تسجيل الدخول عبر ${provider}`;
+            emailInput.placeholder = provider === 'Gmail' ? 'example@gmail.com' : 'البريد الإلكتروني أو رقم الهاتف';
+            errorEl.textContent = '';
+
+            formBox.classList.remove('hidden');
+            emailInput.focus();
+        }
+
+        function continueToShop() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorEl = document.getElementById('login-error');
+
+            if (!email) {
+                errorEl.textContent = 'يرجى إدخال البريد الإلكتروني.';
+                return;
+            }
+            if (!password || password.length < 4) {
+                errorEl.textContent = 'يرجى إدخال كلمة سر صالحة (4 أحرف على الأقل).';
+                return;
+            }
+
+            errorEl.textContent = '';
+            currentUser = `${selectedProvider} (${email})`;
+            document.getElementById('shop-user-info').textContent = `أهلاً بك: ${currentUser}`;
+            showScreen('shop-screen');
+        }
+
+        function validatePlayerId(value) {
+            if (!value) {
+                return 'يرجى إدخال ID اللاعب قبل تأكيد الطلب.';
+            }
+            if (!/^\d+$/.test(value)) {
+                return 'يجب أن يحتوي ID اللاعب على أرقام فقط (بدون حروف أو مسافات).';
+            }
+            if (!PLAYER_ID_REGEX.test(value)) {
+                return `يجب أن يكون طول ID اللاعب بين ${PLAYER_ID_MIN} و${PLAYER_ID_MAX} أرقام.`;
+            }
+            return '';
+        }
+
+        function openConfirmModal(packName, price) {
+            pendingOrder = { packName, price };
+            const modalInput = document.getElementById('modal-player-id');
+
+            document.getElementById('modal-summary').textContent = `${packName} — ${price}`;
+            document.getElementById('modal-error').textContent = '';
+            modalInput.value = savedPlayerId;
+
+            document.getElementById('confirm-modal').classList.add('open');
+            modalInput.focus();
+        }
+
+        function closeConfirmModal() {
+            pendingOrder = null;
+            document.getElementById('confirm-modal').classList.remove('open');
+        }
+
+        function confirmOrder() {
+            if (!pendingOrder) return;
+
+            const inputEl = document.getElementById('modal-player-id');
+            const errorEl = document.getElementById('modal-error');
+            const playerId = inputEl.value.trim();
+
+            const errorMessage = validatePlayerId(playerId);
+            if (errorMessage) {
+                errorEl.textContent = errorMessage;
+                inputEl.focus();
+                return;
+            }
+
+            errorEl.textContent = '';
+            savedPlayerId = playerId;
+            addOrder(pendingOrder.packName, pendingOrder.price, playerId);
+            closeConfirmModal();
+        }
+
+        function addOrder(packName, price, playerId) {
+            const list = document.getElementById('orders-list');
+            const item = document.createElement('div');
+            item.className = 'order-item';
+            item.innerHTML = `
+                <div class="order-info">
+                    <div class="order-desc">${packName} (${price})</div>
+                    <div class="order-user">ID اللاعب: ${playerId} | الحساب: ${currentUser}</div>
+                </div>
+                <span class="status-badge status-pending">قيد التنفيذ</span>
+            `;
+            list.prepend(item);
+            showScreen('orders-screen');
+        }
+
+        document.getElementById('modal-player-id').addEventListener('input', () => {
+            document.getElementById('modal-error').textContent = '';
+        });
+
+        document.getElementById('confirm-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirm-modal') closeConfirmModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeConfirmModal();
+        });
+    </script>
+</body>
+</html>
