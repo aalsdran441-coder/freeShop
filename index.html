@@ -27,7 +27,6 @@
             overflow-x: hidden;
         }
 
-        /* تأثير النيون العام */
         .glow-text { text-shadow: 0 0 10px var(--neon-purple); }
         .glow-border { border: 1px solid var(--neon-purple); box-shadow: 0 0 10px rgba(176, 38, 255, 0.3); }
 
@@ -40,9 +39,9 @@
             border-left: 1px solid #333;
             border-right: 1px solid #333;
             position: relative;
+            padding-bottom: 70px; /* مساحة للنافبار */
         }
 
-        /* الهيدر */
         header {
             background: linear-gradient(180deg, #1a0b2e 0%, transparent 100%);
             padding: 30px 20px;
@@ -67,7 +66,6 @@
             text-shadow: 0 0 5px var(--neon-green);
         }
 
-        /* الشاشات */
         .screen {
             padding: 25px;
             display: none;
@@ -80,7 +78,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* أزرار الدخول */
         .login-btn {
             width: 100%;
             padding: 18px;
@@ -110,7 +107,6 @@
         }
         .btn-fb:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(24, 119, 242, 0.6); }
 
-        /* نموذج الإدخال */
         .input-group {
             margin-bottom: 20px;
             text-align: right;
@@ -136,7 +132,6 @@
             box-shadow: 0 0 10px rgba(176, 38, 255, 0.4);
         }
 
-        /* المتجر والمنتجات */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -160,24 +155,9 @@
             transform: translateY(-5px);
         }
 
-        .product-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .product-name {
-            font-size: 0.9rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #fff;
-        }
-
-        .product-price {
-            color: var(--neon-green);
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-        }
+        .product-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+        .product-name { font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: #fff; }
+        .product-price { color: var(--neon-green); font-size: 0.85rem; margin-bottom: 10px; }
 
         .buy-btn {
             background: transparent;
@@ -188,14 +168,10 @@
             cursor: pointer;
             font-size: 0.8rem;
             transition: 0.3s;
+            width: 100%;
         }
-        .buy-btn:hover {
-            background: var(--neon-purple);
-            color: #fff;
-            box-shadow: 0 0 10px var(--neon-purple);
-        }
+        .buy-btn:hover { background: var(--neon-purple); color: #fff; box-shadow: 0 0 10px var(--neon-purple); }
 
-        /* شريط التنقل السفلي */
         .nav-bar {
             position: fixed;
             bottom: 0;
@@ -207,6 +183,8 @@
             justify-content: space-around;
             padding: 15px 0;
             z-index: 100;
+            max-width: 600px;
+            margin: 0 auto;
         }
         .nav-item {
             color: #888;
@@ -221,7 +199,6 @@
         .nav-item.active { color: var(--neon-purple); }
         .nav-icon { font-size: 1.2rem; }
 
-        /* قسم الطلبات */
         .order-item {
             background: #1a1a20;
             border-right: 4px solid var(--neon-green);
@@ -240,7 +217,17 @@
         .status-pending { background: #333; color: #ffcc00; border: 1px solid #ffcc00; }
         .status-done { background: #003300; color: #00ff41; border: 1px solid #00ff41; }
 
-        /* الفئات */
         .category-title {
             color: var(--neon-blue);
-            border-bottom
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+            margin: 20px 0 15px 0;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 class="glow-text">Med
