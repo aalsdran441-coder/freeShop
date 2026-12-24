@@ -15,20 +15,16 @@
             --text-dim: #888;
         }
 
-        * { box-sizing: border-box; outline: none; }
+        * { box-sizing: border-box; outline: none; margin: 0; padding: 0; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-dark);
             background-image: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #050505 70%);
             color: var(--text-main);
-            margin: 0;
-            padding: 0;
             overflow-x: hidden;
         }
 
-        .glow-text { text-shadow: 0 0 10px var(--neon-purple); }
-        
         .app-container {
             max-width: 600px;
             margin: 0 auto;
@@ -38,25 +34,33 @@
             border-left: 1px solid #333;
             border-right: 1px solid #333;
             position: relative;
-            padding-bottom: 80px;
+            padding-bottom: 80px; /* مساحة للنافبار */
         }
 
+        /* الهيدر */
         header {
             background: linear-gradient(180deg, #1a0b2e 0%, transparent 100%);
             padding: 30px 20px;
             text-align: center;
             border-bottom: 2px solid var(--neon-purple);
             box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        h1 { margin: 0; font-size: 2.5rem; color: #fff; text-transform: uppercase; letter-spacing: 2px; }
-        h1 span { color: var(--neon-purple); }
-        .subtitle { color: var(--neon-green); font-size: 0.9rem; margin-top: 5px; text-shadow: 0 0 5px var(--neon-green); }
+        h1 { font-size: 2.2rem; color: #fff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        h1 span { color: var(--neon-purple); text-shadow: 0 0 10px var(--neon-purple); }
+        .subtitle { color: var(--neon-green); font-size: 0.9rem; text-shadow: 0 0 5px var(--neon-green); }
 
         /* الشاشات */
         .screen { padding: 25px; display: none; animation: fadeIn 0.5s ease-in-out; }
         .screen.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* أزرار الدخول */
         .login-btn {
@@ -77,9 +81,12 @@
             border-radius: 8px; color: #fff; font-size: 1rem; transition: 0.3s;
         }
         .input-field:focus { border-color: var(--neon-purple); box-shadow: 0 0 10px rgba(176, 38, 255, 0.4); }
+        .action-btn { width: 100%; padding: 15px; background: var(--neon-purple); border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        .action-btn:hover { background: #d66fff; box-shadow: 0 0 15px var(--neon-purple); }
 
         /* المتجر */
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; margin-top: 20px; }
+        .category-title { color: var(--neon-blue); border-bottom: 1px solid #333; padding-bottom: 5px; margin: 25px 0 15px 0; font-size: 1.2rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; }
         .product-card {
             background: #15151a; border: 1px solid #333; border-radius: 10px; padding: 15px;
             text-align: center; transition: 0.3s; position: relative; overflow: hidden;
@@ -100,11 +107,12 @@
             background: #1a1a20; border-right: 4px solid var(--neon-green); padding: 15px;
             margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;
         }
-        .status-badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 10px; }
+        .order-info { flex: 1; margin-left: 10px; }
+        .order-desc { font-size: 0.9rem; color: #fff; }
+        .order-user { font-size: 0.8rem; color: var(--text-dim); }
+        .status-badge { font-size: 0.75rem; padding: 5px 10px; border-radius: 10px; font-weight: bold; }
         .status-pending { background: #333; color: #ffcc00; border: 1px solid #ffcc00; }
         .status-done { background: #003300; color: #00ff41; border: 1px solid #00ff41; }
-
-        .category-title { color: var(--neon-blue); border-bottom: 1px solid #333; padding-bottom: 5px; margin: 20px 0 15px 0; font-size: 1.1rem; }
 
         /* الناف بار */
         .nav-bar {
@@ -118,31 +126,5 @@
         .nav-item.active { color: var(--neon-purple); }
         .nav-icon { font-size: 1.2rem; }
         
-        .hidden { display: none; }
-    </style>
-</head>
-<body>
-
-<div class="app-container">
-    <header>
-        <h1 class="glow-text">Medi<span>Spy</span></h1>
-        <div class="subtitle">متجر الشحن الخرافي</div>
-    </header>
-
-    <!-- شاشة تسجيل الدخول -->
-    <div id="login-screen" class="screen active">
-        <div style="text-align: center; margin-bottom: 30px;">
-            <p>سجل الدخول لبدء الشحن المجاني</p>
-        </div>
-        <button class="login-btn btn-gmail" onclick="showLoginInputs('gmail')">
-            <span>📧</span> تسجيل عبر Gmail
-        </button>
-        <button class="login-btn btn-fb" onclick="showLoginInputs('fb')">
-            <span>📘</span> تسجيل عبر Facebook
-        </button>
-
-        <!-- نموذج إدخال البيانات (مخفي في البداية) -->
-        <div id="login-form" class="hidden">
-            <div class="input-group">
-                <label>البريد الإلكتروني / الحساب</label>
-                <input type="text" id="user-email" class="input-field" placeholder="أدخل إيميل
+        .hidden { display: none !important; }
+        .user-welcome { text-align: center; margin-bottom: 20px; color: var(--neon-blue);
