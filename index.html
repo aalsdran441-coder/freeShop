@@ -3,89 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MediSpy | متجر الشحن الخرافي</title>
+    <title>MediSpy | نظام الشحن النهائي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #050505;
+            --bg-deep: #050505;
             --bg-card: #0f0f13;
             --neon-purple: #b026ff;
+            --neon-purple-dim: #6a00ff;
             --neon-green: #00ff41;
             --neon-blue: #00d4ff;
             --text-main: #e0e0e0;
-            --text-dim: #888;
+            --glass: rgba(20, 20, 30, 0.85);
         }
 
-        * { box-sizing: border-box; outline: none; }
+        * { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #050505 70%);
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(176, 38, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 65, 0.1) 0%, transparent 40%);
             color: var(--text-main);
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            padding-bottom: 80px; /* مساحة للناف بار */
         }
 
-        /* تأثير النيون العام */
-        .glow-text { text-shadow: 0 0 10px var(--neon-purple); }
-        .glow-border { border: 1px solid var(--neon-purple); box-shadow: 0 0 10px rgba(176, 38, 255, 0.3); }
-
-        .app-container {
-            max-width: 600px;
-            margin: 0 auto;
-            min-height: 100vh;
-            background: rgba(15, 15, 19, 0.8);
-            backdrop-filter: blur(10px);
-            border-left: 1px solid #333;
-            border-right: 1px solid #333;
+        /* --- Header & Title --- */
+        header {
+            background: linear-gradient(180deg, rgba(10, 5, 20, 0.95) 0%, rgba(0,0,0,0) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(176, 38, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(176, 38, 255, 0.2);
             position: relative;
         }
-
-        /* الهيدر */
-        header {
-            background: linear-gradient(180deg, #1a0b2e 0%, transparent 100%);
-            padding: 30px 20px;
-            text-align: center;
-            border-bottom: 2px solid var(--neon-purple);
-            box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
-        }
-
+        
         h1 {
             margin: 0;
-            font-size: 2.5rem;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #fff, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(176, 38, 255, 0.5);
+            letter-spacing: 1px;
         }
-        h1 span { color: var(--neon-purple); }
-
+        
         .subtitle {
             color: var(--neon-green);
-            font-size: 0.9rem;
-            margin-top: 5px;
-            text-shadow: 0 0 5px var(--neon-green);
+            font-size: 1rem;
+            margin-top: 10px;
+            text-shadow: 0 0 8px var(--neon-green);
+            font-weight: bold;
         }
 
-        /* الشاشات */
+        /* --- Screens & Transitions --- */
         .screen {
-            padding: 25px;
+            padding: 20px;
             display: none;
-            animation: fadeIn 0.5s ease-in-out;
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 800px;
+            margin: 0 auto;
         }
         .screen.active { display: block; }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* أزرار الدخول */
-        .login-btn {
+        /* --- Login Section --- */
+        .login-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .auth-btn {
             width: 100%;
-            padding: 18px;
-            margin: 15px 0;
-            border: none;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 12px;
             font-size: 1.1rem;
             font-weight: bold;
@@ -95,152 +97,109 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
+            background: rgba(255,255,255,0.03);
         }
 
         .btn-gmail {
-            background: linear-gradient(45deg, #db4437, #b92b27);
-            box-shadow: 0 0 15px rgba(219, 68, 55, 0.4);
+            background: linear-gradient(45deg, rgba(219, 68, 55, 0.2), rgba(185, 43, 39, 0.1));
+            border-color: #db4437;
         }
-        .btn-gmail:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(219, 68, 55, 0.6); }
+        .btn-gmail:hover {
+            background: linear-gradient(45deg, #db4437, #b92b27);
+            box-shadow: 0 0 20px rgba(219, 68, 55, 0.4);
+            transform: translateY(-2px);
+        }
 
         .btn-fb {
+            background: linear-gradient(45deg, rgba(24, 119, 242, 0.2), rgba(13, 75, 156, 0.1));
+            border-color: #1877f2;
+        }
+        .btn-fb:hover {
             background: linear-gradient(45deg, #1877f2, #0d4b9c);
-            box-shadow: 0 0 15px rgba(24, 119, 242, 0.4);
+            box-shadow: 0 0 20px rgba(24, 119, 242, 0.4);
+            transform: translateY(-2px);
         }
-        .btn-fb:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(24, 119, 242, 0.6); }
 
-        /* نموذج الإدخال */
-        .input-group {
-            margin-bottom: 20px;
-            text-align: right;
+        /* --- Input Forms (Hidden by default) --- */
+        .input-form-container {
+            display: none;
+            background: rgba(30, 30, 40, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 25px rgba(176, 38, 255, 0.2);
+            margin-top: 20px;
+            animation: slideUp 0.4s ease;
         }
-        .input-group label {
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
             display: block;
             margin-bottom: 8px;
             color: var(--neon-purple);
+            font-weight: bold;
             font-size: 0.9rem;
         }
-        .input-field {
+        .form-input {
             width: 100%;
             padding: 15px;
-            background: #1a1a20;
-            border: 1px solid #444;
+            background: #121216;
+            border: 1px solid #333;
             border-radius: 8px;
             color: #fff;
             font-size: 1rem;
             transition: 0.3s;
         }
-        .input-field:focus {
+        .form-input:focus {
             border-color: var(--neon-purple);
-            box-shadow: 0 0 10px rgba(176, 38, 255, 0.4);
+            box-shadow: 0 0 10px rgba(176, 38, 255, 0.3);
         }
 
-        /* المتجر والمنتجات */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .product-card {
-            background: #15151a;
-            border: 1px solid #333;
-            border-radius: 10px;
+        .submit-btn {
+            width: 100%;
             padding: 15px;
-            text-align: center;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .product-card:hover {
-            border-color: var(--neon-green);
-            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
-            transform: translateY(-5px);
-        }
-
-        .product-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .product-name {
-            font-size: 0.9rem;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-purple-dim));
+            border: none;
+            border-radius: 8px;
+            color: white;
             font-weight: bold;
-            margin-bottom: 5px;
-            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(176, 38, 255, 0.4);
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            box-shadow: 0 0 25px rgba(176, 38, 255, 0.6);
+            transform: scale(1.02);
         }
 
-        .product-price {
-            color: var(--neon-green);
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-        }
-
-        .buy-btn {
+        .cancel-btn {
             background: transparent;
-            border: 1px solid var(--neon-purple);
-            color: var(--neon-purple);
+            border: 1px solid #555;
+            color: #aaa;
             padding: 8px 15px;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 0.8rem;
-            transition: 0.3s;
-        }
-        .buy-btn:hover {
-            background: var(--neon-purple);
-            color: #fff;
-            box-shadow: 0 0 10px var(--neon-purple);
+            margin-top: 10px;
+            width: 100%;
         }
 
-        /* شريط التنقل السفلي */
-        .nav-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #0f0f13;
-            border-top: 1px solid #333;
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            z-index: 100;
-        }
-        .nav-item {
-            color: #888;
-            text-decoration: none;
-            font-size: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-        .nav-item.active { color: var(--neon-purple); }
-        .nav-icon { font-size: 1.2rem; }
-
-        /* قسم الطلبات */
-        .order-item {
-            background: #1a1a20;
-            border-right: 4px solid var(--neon-green);
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .status-badge {
-            font-size: 0.75rem;
-            padding: 3px 8px;
-            border-radius: 10px;
-        }
-        .status-pending { background: #333; color: #ffcc00; border: 1px solid #ffcc00; }
-        .status-done { background: #003300; color: #00ff41; border: 1px solid #00ff41; }
-
-        /* الفئات */
-        .category-title {
+        /* --- Store Grid --- */
+        .section-title {
             color: var(--neon-blue);
-            border-bottom
+            font-size: 1.5rem;
+            margin: 30px 0 15px 0;
+            border-right: 4px solid var(--neon-blue);
+            padding-right: 15px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .product-grid {
