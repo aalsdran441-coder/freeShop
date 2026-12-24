@@ -28,8 +28,7 @@
         }
 
         .glow-text { text-shadow: 0 0 10px var(--neon-purple); }
-        .glow-border { border: 1px solid var(--neon-purple); box-shadow: 0 0 10px rgba(176, 38, 255, 0.3); }
-
+        
         .app-container {
             max-width: 600px;
             margin: 0 auto;
@@ -39,7 +38,7 @@
             border-left: 1px solid #333;
             border-right: 1px solid #333;
             position: relative;
-            padding-bottom: 70px; /* مساحة للنافبار */
+            padding-bottom: 80px;
         }
 
         header {
@@ -50,184 +49,100 @@
             box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
         }
 
-        h1 {
-            margin: 0;
-            font-size: 2.5rem;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+        h1 { margin: 0; font-size: 2.5rem; color: #fff; text-transform: uppercase; letter-spacing: 2px; }
         h1 span { color: var(--neon-purple); }
+        .subtitle { color: var(--neon-green); font-size: 0.9rem; margin-top: 5px; text-shadow: 0 0 5px var(--neon-green); }
 
-        .subtitle {
-            color: var(--neon-green);
-            font-size: 0.9rem;
-            margin-top: 5px;
-            text-shadow: 0 0 5px var(--neon-green);
-        }
-
-        .screen {
-            padding: 25px;
-            display: none;
-            animation: fadeIn 0.5s ease-in-out;
-        }
+        /* الشاشات */
+        .screen { padding: 25px; display: none; animation: fadeIn 0.5s ease-in-out; }
         .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        /* أزرار الدخول */
         .login-btn {
-            width: 100%;
-            padding: 18px;
-            margin: 15px 0;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            width: 100%; padding: 18px; margin: 15px 0; border: none; border-radius: 12px;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;
+            color: white; display: flex; align-items: center; justify-content: center; gap: 10px;
         }
-
-        .btn-gmail {
-            background: linear-gradient(45deg, #db4437, #b92b27);
-            box-shadow: 0 0 15px rgba(219, 68, 55, 0.4);
-        }
+        .btn-gmail { background: linear-gradient(45deg, #db4437, #b92b27); box-shadow: 0 0 15px rgba(219, 68, 55, 0.4); }
         .btn-gmail:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(219, 68, 55, 0.6); }
-
-        .btn-fb {
-            background: linear-gradient(45deg, #1877f2, #0d4b9c);
-            box-shadow: 0 0 15px rgba(24, 119, 242, 0.4);
-        }
+        .btn-fb { background: linear-gradient(45deg, #1877f2, #0d4b9c); box-shadow: 0 0 15px rgba(24, 119, 242, 0.4); }
         .btn-fb:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(24, 119, 242, 0.6); }
 
-        .input-group {
-            margin-bottom: 20px;
-            text-align: right;
-        }
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--neon-purple);
-            font-size: 0.9rem;
-        }
+        /* الحقول */
+        .input-group { margin-bottom: 20px; text-align: right; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--neon-purple); font-size: 0.9rem; }
         .input-field {
-            width: 100%;
-            padding: 15px;
-            background: #1a1a20;
-            border: 1px solid #444;
-            border-radius: 8px;
-            color: #fff;
-            font-size: 1rem;
-            transition: 0.3s;
+            width: 100%; padding: 15px; background: #1a1a20; border: 1px solid #444;
+            border-radius: 8px; color: #fff; font-size: 1rem; transition: 0.3s;
         }
-        .input-field:focus {
-            border-color: var(--neon-purple);
-            box-shadow: 0 0 10px rgba(176, 38, 255, 0.4);
-        }
+        .input-field:focus { border-color: var(--neon-purple); box-shadow: 0 0 10px rgba(176, 38, 255, 0.4); }
 
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
+        /* المتجر */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; margin-top: 20px; }
         .product-card {
-            background: #15151a;
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
+            background: #15151a; border: 1px solid #333; border-radius: 10px; padding: 15px;
+            text-align: center; transition: 0.3s; position: relative; overflow: hidden;
         }
-        .product-card:hover {
-            border-color: var(--neon-green);
-            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
-            transform: translateY(-5px);
-        }
-
+        .product-card:hover { border-color: var(--neon-green); box-shadow: 0 0 15px rgba(0, 255, 65, 0.2); transform: translateY(-5px); }
         .product-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
         .product-name { font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: #fff; }
         .product-price { color: var(--neon-green); font-size: 0.85rem; margin-bottom: 10px; }
-
+        
         .buy-btn {
-            background: transparent;
-            border: 1px solid var(--neon-purple);
-            color: var(--neon-purple);
-            padding: 8px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            transition: 0.3s;
-            width: 100%;
+            background: transparent; border: 1px solid var(--neon-purple); color: var(--neon-purple);
+            padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; width: 100%; transition: 0.3s;
         }
         .buy-btn:hover { background: var(--neon-purple); color: #fff; box-shadow: 0 0 10px var(--neon-purple); }
 
-        .nav-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #0f0f13;
-            border-top: 1px solid #333;
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            z-index: 100;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .nav-item {
-            color: #888;
-            text-decoration: none;
-            font-size: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-        .nav-item.active { color: var(--neon-purple); }
-        .nav-icon { font-size: 1.2rem; }
-
+        /* الطلبات */
         .order-item {
-            background: #1a1a20;
-            border-right: 4px solid var(--neon-green);
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            background: #1a1a20; border-right: 4px solid var(--neon-green); padding: 15px;
+            margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;
         }
-        .status-badge {
-            font-size: 0.75rem;
-            padding: 3px 8px;
-            border-radius: 10px;
-        }
+        .status-badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 10px; }
         .status-pending { background: #333; color: #ffcc00; border: 1px solid #ffcc00; }
         .status-done { background: #003300; color: #00ff41; border: 1px solid #00ff41; }
 
-        .category-title {
-            color: var(--neon-blue);
-            border-bottom: 1px solid #333;
-            padding-bottom: 5px;
-            margin: 20px 0 15px 0;
-            font-size: 1.1rem;
+        .category-title { color: var(--neon-blue); border-bottom: 1px solid #333; padding-bottom: 5px; margin: 20px 0 15px 0; font-size: 1.1rem; }
+
+        /* الناف بار */
+        .nav-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; background: #0f0f13; border-top: 1px solid #333;
+            display: flex; justify-content: space-around; padding: 15px 0; z-index: 100; max-width: 600px; margin: 0 auto;
         }
+        .nav-item {
+            color: #888; text-decoration: none; font-size: 0.8rem; display: flex; flex-direction: column;
+            align-items: center; gap: 5px; cursor: pointer;
+        }
+        .nav-item.active { color: var(--neon-purple); }
+        .nav-icon { font-size: 1.2rem; }
+        
+        .hidden { display: none; }
     </style>
 </head>
 <body>
 
 <div class="app-container">
     <header>
-        <h1 class="glow-text">Med
+        <h1 class="glow-text">Medi<span>Spy</span></h1>
+        <div class="subtitle">متجر الشحن الخرافي</div>
+    </header>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-screen" class="screen active">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <p>سجل الدخول لبدء الشحن المجاني</p>
+        </div>
+        <button class="login-btn btn-gmail" onclick="showLoginInputs('gmail')">
+            <span>📧</span> تسجيل عبر Gmail
+        </button>
+        <button class="login-btn btn-fb" onclick="showLoginInputs('fb')">
+            <span>📘</span> تسجيل عبر Facebook
+        </button>
+
+        <!-- نموذج إدخال البيانات (مخفي في البداية) -->
+        <div id="login-form" class="hidden">
+            <div class="input-group">
+                <label>البريد الإلكتروني / الحساب</label>
+                <input type="text" id="user-email" class="input-field" placeholder="أدخل إيميل
